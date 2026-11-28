@@ -46,3 +46,12 @@ This is general guidance, not legal advice. See acma.gov.au/avoid-sending-spam.
 ## 6. Good to know
 * GitHub Pages sites on a free account are public, and so is your config.js. Never put passwords in it.
 * Keep your GitHub password in a password manager (Bitwarden, 1Password) and turn on two-factor sign-in.
+
+## 7. Admin link and two-factor sign-in (MFA)
+The footer **Admin** link opens `config.js` in GitHub’s editor. GitHub asks you to sign in first, so **your GitHub login is the admin login**. Only people you add under the repository’s **Settings → Collaborators** can save changes.
+Turn on two-factor sign-in for every person who edits:
+1. On GitHub: profile picture → **Settings → Password and authentication → Two-factor authentication → Enable**.
+2. Choose an **authenticator app** (Google Authenticator, Microsoft Authenticator, Authy) or a **passkey / security key**.
+3. Download and store the **recovery codes** somewhere safe, such as your password manager. Without them a lost phone can lock you out.
+A username and password typed into the website itself would not be secure on this kind of site, because anyone can read the page’s code. That is why the login is GitHub’s.
+The link assumes your main branch is called `main` and the site is at `username.github.io/repo`. If you use a custom domain, set `adminLink` in `config.js` to `https://github.com/USERNAME/REPO/edit/main/config.js`.

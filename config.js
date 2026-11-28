@@ -11,6 +11,7 @@
 const SITE = {
   name: "Jacob’s Warning",
   tagline: "Live music. You’ve been warned.",
+  adminLink: "",  // leave "" for automatic. Type "none" to hide the Admin link.
   email: "",   // booking email, e.g. "bookings@example.com"
 
   about: "Tell the Jacob’s Warning story here. Where the band formed, the sound you are known for, and what fans can expect from a live show.",
