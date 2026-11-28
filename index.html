@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jacob’s Warning</title>
+<link rel="icon" href="logo.png">
+<style>
+:root{--bg:#17110d;--panel:#241a14;--text:#efe6da;--muted:#b3a393;--accent:#d9a441;--line:#3b2c22;--inv:invert(1);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--bg:#f3ebdf;--panel:#e8dccb;--text:#2a1d14;--muted:#6b584a;--accent:#8a560f;--line:#cdbba3;--inv:none}}
+:root[data-theme="dark"]{--bg:#17110d;--panel:#241a14;--text:#efe6da;--muted:#b3a393;--accent:#d9a441;--line:#3b2c22;--inv:invert(1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 Georgia,serif}
+h1,h2,h3,nav a,.btn,label{font-family:"Oswald","Arial Narrow",Impact,sans-serif;text-transform:uppercase;letter-spacing:.1em}
+a{color:var(--accent)}img{max-width:100%}
+header{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:8px 5vw;background:var(--bg);border-bottom:1px solid var(--line)}
+.logo img{height:64px;filter:var(--inv);display:block}
+nav a{color:var(--text);text-decoration:none;margin-left:16px;font-size:.85rem}nav a.on,nav a:hover{color:var(--accent)}
+.banner{height:34vh;min-height:180px;background:#2c2018 center/cover;border-bottom:3px solid var(--accent)}
+.hero{text-align:center;padding:56px 5vw;background:repeating-linear-gradient(90deg,rgba(0,0,0,.25) 0 2px,transparent 2px 120px),linear-gradient(180deg,#3a2a1e,#1b130e);color:#efe6da}
+.hero img{width:min(300px,70vw);filter:invert(1)}.hero p{font-style:italic;font-size:1.25rem;margin:10px 0 24px}
+main{max-width:1000px;margin:0 auto;padding:40px 5vw}
+h2{color:var(--accent);text-align:center;font-size:1.9rem;margin:50px 0 6px}h2:first-child{margin-top:0}
+.rule{width:60px;height:3px;background:var(--accent);margin:0 auto 26px}
+.btn{display:inline-block;padding:11px 22px;border:2px solid var(--accent);color:var(--accent);background:none;text-decoration:none;font-size:.85rem;cursor:pointer;margin:4px}
+.btn.s{background:var(--accent);color:#17110d}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);padding:14px}
+.card img,.ph{width:100%;aspect-ratio:1;object-fit:cover;display:block;margin-bottom:10px;background:var(--line)}
+.car{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.car a{flex:0 0 min(260px,70%);scroll-snap-align:start}.car img{width:100%;aspect-ratio:1;object-fit:cover;border:1px solid var(--line);display:block}
+.gig{display:flex;gap:18px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.gig b{min-width:150px;color:var(--accent);font-family:"Oswald","Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.08em}.gig span{flex:1}
+input,textarea{width:100%;padding:9px;background:var(--bg);color:var(--text);border:1px solid var(--line);font:inherit;margin:4px 0 12px}
+label{font-size:.8rem;color:var(--muted)}small{color:var(--muted);display:block;margin:-8px 0 12px}
+footer{background:var(--panel);border-top:3px solid var(--accent);text-align:center;padding:30px 5vw;color:var(--muted);font-size:.9rem}
+footer img{height:90px;filter:var(--inv)}footer a{margin:0 8px}
+.adm{border:1px solid var(--line);padding:16px;margin:0 0 20px;background:var(--panel)}.adm h3{margin:0 0 12px;color:var(--accent)}
+.bar{position:sticky;bottom:0;background:var(--bg);padding:10px 0;border-top:1px solid var(--line);text-align:center}
+.thumb{height:70px;display:block;margin:0 0 6px}
+</style></head><body><div id="root"></div>
+<script src="config.js"></script>
+<script>
+const S=SITE,$=s=>document.querySelector(s);
+const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const u=x=>/^(https:\/\/|images\/)[^\s"'()<>]+$/.test(x||'')?x:'';
+const ext=v=>{const m=String(v||'').match(/src=["']([^"']+)["']/);return (m?m[1]:String(v||'')).trim().replace(/&amp;/g,'&')};
+let cart=[];try{cart=JSON.parse(localStorage.getItem('jwcart')||'[]')}catch(e){}
+const sv=()=>{try{localStorage.setItem('jwcart',JSON.stringify(cart))}catch(e){}};
+const NAV=['home','about','shows','shop','contact'];
+const fr=(src,h,t)=>u(src)?`<iframe src="${u(src)}" width="100%" height="${h}" style="border:0;background:#fff" loading="lazy" title="${t}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>`:'';
+const soc=()=>[['Instagram','instagram'],['Spotify','spotify'],['Apple Music','apple'],['YouTube','youtube'],['More','other']].filter(x=>u(S.social[x[1]])).map(x=>`<a href="${u(S.social[x[1]])}" target="_blank" rel="noopener">${x[0]}</a>`).join('');
+const upc=()=>{const t=new Date().toISOString().slice(0,10);return (S.gigs||[]).filter(g=>g.date>=t).sort((a,b)=>a.date.localeCompare(b.date))};
+const row=g=>`<div class="gig"><b>${esc(new Date(g.date+'T00:00').toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short',year:'numeric'}))}${g.time?' · '+esc(g.time):''}</b><span>${esc(g.title)}${g.note?'<br><small style="margin:0">'+esc(g.note)+'</small>':''}</span></div>`;
+const bn=p=>u(S.banners[p])?`<div class="banner" style="background-image:url(${u(S.banners[p])})"></div>`:'';
+const spot=()=>{const m=(S.social.spotify||'').match(/artist\/([A-Za-z0-9]+)/);return m?fr(`https://open.spotify.com/embed/artist/${m[1]}?theme=0`,352,'Spotify player')+`<p style="text-align:center"><a class="btn" href="${u(S.social.spotify)}" target="_blank" rel="noopener">Open in Spotify</a></p>`:''};
+const cal=()=>{let s=ext(S.calendarEmbed);if(!u(s))return '';if(!/[?&]mode=/.test(s))s+='&mode=AGENDA';return fr(s,600,'Gig calendar')};
+const ig=()=>{const w=ext(S.instagramWidget),T=S.instagramTiles||[];return (u(w)?fr(w,480,'Instagram feed'):T.length?`<div class="car" id="car">${T.map(i=>`<a href="${u(i.link)||u(S.social.instagram)}" target="_blank" rel="noopener"><img src="${u(i.image)}" alt="Instagram post" loading="lazy"></a>`).join('')}</div>`:'')+`<p style="text-align:center">${T.length&&!u(w)?`<button class="btn" onclick="$('#car').scrollBy({left:-280,behavior:'smooth'})">←</button><button class="btn" onclick="$('#car').scrollBy({left:280,behavior:'smooth'})">→</button>`:''}<a class="btn" href="${u(S.social.instagram)}" target="_blank" rel="noopener">Follow on Instagram</a></p>`};
+const nl=()=>{const n=S.newsletter||{};if(!u(n.link)&&!u(ext(n.embed)))return '';return `<h2>Stay in the Loop</h2><div class="rule"></div><div class="card" style="text-align:center"><p>Get news about shows, releases and what is coming next from ${esc(n.sender||S.name)}. We only email people who choose to subscribe, and every email has an unsubscribe link. <a href="#privacy">Privacy</a></p>${fr(ext(n.embed),380,'Newsletter sign-up')}${u(n.link)?`<a class="btn s" href="${u(n.link)}" target="_blank" rel="noopener">Subscribe</a>`:''}</div>`};
+const P={
+home:()=>`<div class="hero"><img src="logo.png" alt="${esc(S.name)}"><p>${esc(S.tagline)}</p><a class="btn s" href="#shows">See our shows</a><a class="btn" href="#contact" style="color:#efe6da;border-color:#efe6da">Book the band</a></div><main><h2>Listen</h2><div class="rule"></div>${spot()}<h2>On Instagram</h2><div class="rule"></div>${ig()}<h2>Next Shows</h2><div class="rule"></div>${upc().slice(0,4).map(row).join('')||'<p style="text-align:center">See the Shows page for dates.</p>'}<p style="text-align:center"><a class="btn" href="#shows">All shows</a></p>${nl()}</main>`,
+about:()=>`${bn('about')}<main><h2>About the Band</h2><div class="rule"></div><p style="white-space:pre-line;text-align:center;max-width:700px;margin:0 auto 40px">${esc(S.about)}</p><div class="grid">${S.members.map(m=>`<div class="card">${u(m.image)?`<img src="${u(m.image)}" alt="${esc(m.name)}">`:'<div class="ph"></div>'}<h3 style="margin:0 0 6px;color:var(--accent)">${esc(m.name)}</h3><div style="white-space:pre-line">${esc(m.bio)}</div></div>`).join('')}</div></main>`,
+shows:()=>`${bn('shows')}<main><h2>Where Are We?</h2><div class="rule"></div>${cal()}${upc().map(row).join('')}<p style="text-align:center;margin-top:24px"><a class="btn s" href="#contact">Book the band</a></p></main>`,
+shop:()=>{const tot=cart.reduce((a,c)=>a+c.p*c.q,0);return `${bn('shop')}<main><h2>The Shop</h2><div class="rule"></div>${cart.length?`<div class="adm"><h3>Your cart</h3>${cart.map((c,i)=>`<div class="gig"><span>${esc(c.t)} × ${c.q}</span><b>$${(c.p*c.q).toFixed(2)}</b><button class="btn" onclick="rmc(${i})">Remove</button>${u(c.l)?`<a class="btn s" href="${u(c.l)}" target="_blank" rel="noopener">Pay</a>`:''}</div>`).join('')}<p><b>Total: $${tot.toFixed(2)}</b></p><small>Each item is paid securely through its own checkout link. Use the Pay button next to each item.</small></div>`:''}<div class="grid">${(S.shop||[]).map((s,i)=>`<div class="card">${u(s.image)?`<img src="${u(s.image)}" alt="${esc(s.title)}">`:'<div class="ph"></div>'}<h3 style="margin:0">${esc(s.title)}</h3><p style="margin:4px 0"><b style="color:var(--accent)">$${(+s.price||0).toFixed(2)}</b></p><p>${esc(s.description)}</p><button class="btn" onclick="addc(${i})">Add to cart</button>${u(s.link)?`<a class="btn s" href="${u(s.link)}" target="_blank" rel="noopener">Buy now</a>`:''}</div>`).join('')||'<p style="text-align:center">Merch coming soon.</p>'}</div></main>`},
+contact:()=>`${bn('contact')}<main style="max-width:640px"><h2>Book the Band</h2><div class="rule"></div><p style="text-align:center">Venues, festivals and event organisers: tell us about your event.</p><label>Your name</label><input id="cn"><label>Venue / organisation</label><input id="cv"><label>Event date</label><input id="cd"><label>Message</label><textarea id="cm" rows="5"></textarea><p style="text-align:center"><button class="btn s" onclick="sendMail()">Send enquiry</button></p><small style="text-align:center">This opens your email app with the enquiry ready to send.</small></main>`,
+privacy:()=>{const n=S.newsletter||{};return `<main style="max-width:700px"><h2>Privacy</h2><div class="rule"></div><div style="white-space:pre-line">${esc(S.privacy||('Jacob’s Warning collects your email address only if you choose to subscribe to our newsletter. We use it to send news about shows, music and band updates.\n\nYour details are held by our email service provider. We do not sell or share them. You can unsubscribe at any time using the link in every email, and we action requests within 5 working days.\n\nTo ask what we hold about you, or to have it deleted, contact: '+(n.contact||S.email||'the band')+'.'))}</div></main>`}};
+function R(){const p=location.hash.slice(1)||'home',pg=P[p]?p:'home';
+document.title=S.name;
+$('#root').innerHTML=`<header><a class="logo" href="#home"><img src="logo.png" alt="${esc(S.name)}"></a><nav>${NAV.map(n=>`<a href="#${n}" class="${n==pg?'on':''}">${n}</a>`).join('')}<a href="#shop">Cart (${cart.reduce((a,c)=>a+c.q,0)})</a></nav></header>${P[pg]()}<footer><img src="logo.png" alt="${esc(S.name)}"><p>${soc()}</p><p><a href="#contact">Book the band</a><a href="#privacy">Privacy</a>${S.email?'<a href="mailto:'+esc(S.email)+'">'+esc(S.email)+'</a>':''}</p><p>© ${esc(S.name)}</p></footer>`;
+window.scrollTo(0,0)}
+function addc(i){const s=S.shop[i],c=cart.find(x=>x.t==s.title);c?c.q++:cart.push({t:s.title,p:+s.price||0,l:s.link,q:1});sv();R()}
+function rmc(i){cart.splice(i,1);sv();R()}
+function sendMail(){const g=id=>$('#'+id).value;location.href='mailto:'+encodeURIComponent(S.email||'')+'?subject='+encodeURIComponent('Booking enquiry: '+g('cv'))+'&body='+encodeURIComponent('Name: '+g('cn')+'\nVenue: '+g('cv')+'\nDate: '+g('cd')+'\n\n'+g('cm'))}
+window.addEventListener('hashchange',R);R();
+</script></body></html>
